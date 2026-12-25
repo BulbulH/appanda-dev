@@ -1,0 +1,148 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: project_inquiries
+// Document ID: auto-generated ({inquiryId})
+// Access Pattern:
+//   - Public write-only intake for anonymous AppPanda website visitors.
+//   - No client reads, updates, or deletes are permitted (contains PII:
+//     name, email). Inquiries are reviewed and managed exclusively via
+//     the Firebase Console or trusted Admin SDK backends.
+// Fields (all required; no extraneous fields permitted):
+//   - name: string (required, 2..100 chars) - Visitor's full name
+//   - email: string (required, 5..160 chars, email regex) - Contact email
+//   - company: string (required, 0..120 chars; empty string allowed) - Company/org
+//   - projectType: string (required, enum) - Selected project category
+//   - idea: string (required, 10..2000 chars) - Project brief description
+//   - timeline: string (required, enum) - Target timeline
+//   - status: string (required, must be 'new' on create) - Intake workflow status
+//   - source: string (required, must be 'website' on create) - Submission origin
+//   - createdAt: timestamp (required, must equal request.time) - Server timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure UID field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate email format and length bounds
+    function isValidEmail(email) {
+      return validStringLength(email, 5, 160) &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProjectInquiry(data) {
+      let allowedFields = [
+        'name',
+        'email',
+        'company',
+        'projectType',
+        'idea',
+        'timeline',
+        'status',
+        'source',
+        'createdAt'
+      ];
+      let validProjectTypes = [
+        'A mobile app',
+        'A mobile game',
+        'A learning product',
+        'An everyday tool / utility',
+        'Product design (UI/UX) only',
+        'Something else'
+      ];
+      let validTimelines = [
+        'As soon as possible',
+        'Within 1–3 months',
+        'Within 3–6 months',
+        'Just exploring for now'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        validStringLength(data.name, 2, 100) &&
+        isValidEmail(data.email) &&
+        validStringLength(data.company, 0, 120) &&
+        data.projectType is string &&
+        data.projectType in validProjectTypes &&
+        validStringLength(data.idea, 10, 2000) &&
+        data.timeline is string &&
+        data.timeline in validTimelines &&
+        data.status is string &&
+        data.status == 'new' &&
+        data.source is string &&
+        data.source == 'website' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public project brief intake for AppPanda landing page.
+    // Anonymous visitors may only create strictly validated inquiries.
+    // Reads, updates, and deletes are denied to protect visitor PII;
+    // admins manage submissions via Firebase Console or Admin SDK.
+    match /project_inquiries/{inquiryId} {
+      allow create: if isValidProjectInquiry(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Default deny all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

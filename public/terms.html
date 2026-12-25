@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Terms of Service for the Appanda Dev (by Appanda) website and studio inquiries." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Terms of Service — Appanda Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f7f4; --surface:#ffffff; --surface-2:#eaf2ec;
+    --ink:#101613; --muted:#4e5f54; --line:#dce7de;
+    --green:#0c7a3e; --green-bright:#17a34a; --lime:#a8e10c; --lime-soft:#eef9d8;
+    --header:rgba(243,247,244,.88); --radius:24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b110d; --surface:#141d17; --surface-2:#1a261e;
+      --ink:#eef5f0; --muted:#a9bcb0; --line:#26362b;
+      --green:#3ecf74; --green-bright:#3ecf74; --lime:#b8ec3a; --lime-soft:#22331a;
+      --header:rgba(11,17,13,.88);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.7;overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Public Sans",sans-serif}
+  a{color:inherit}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+
+  header{position:sticky;top:0;z-index:60;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:25px;letter-spacing:-.02em}
+  .brand .mark{width:42px;height:42px;flex:0 0 auto}
+  .brand em{font-style:normal;color:var(--green)}
+  .nav nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .nav nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 15px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav nav a:hover{background:var(--surface-2)}
+  .nav .cta{background:var(--ink);color:var(--bg);padding:10px 22px;margin-left:8px}
+  .nav .cta:hover{background:var(--green);color:#fff}
+  @media(max-width:760px){ .nav nav a:not(.cta){display:none} .brand{font-size:22px} }
+
+  main{padding:64px 0 88px}
+  .legal-card{
+    max-width:820px;margin-inline:auto;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:48px 52px;
+  }
+  .kicker{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  h1{font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+  .updated{color:var(--muted);font-size:15px;margin:0 0 32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;margin:34px 0 12px;line-height:1.25}
+  p{margin:0 0 16px}
+  ul{margin:0 0 18px;padding-left:22px}
+  li{margin-bottom:8px}
+  .legal-card a{color:var(--green);font-weight:600}
+  .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;text-decoration:none;font-weight:700;color:var(--green)}
+  .back-link:hover{text-decoration:underline}
+  @media(max-width:640px){ .legal-card{padding:30px 24px} main{padding:36px 0 64px} }
+
+  footer{border-top:1px solid var(--line);background:var(--surface);padding:40px 0 32px}
+  .foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+  .foot-links a{text-decoration:none;font-weight:600;padding:8px 2px;font-size:15.5px}
+  .foot-links a:hover{color:var(--green)}
+  .copy{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Appanda Dev home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" fill="#101613"/><circle cx="37" cy="11" r="8" fill="#101613"/>
+        <circle cx="24" cy="26" r="19" fill="#fff" stroke="#101613" stroke-width="2.5"/>
+        <ellipse cx="16.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(-18 16.5 24)"/>
+        <ellipse cx="31.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(18 31.5 24)"/>
+        <circle cx="17" cy="23.4" r="1.7" fill="#fff"/><circle cx="31" cy="23.4" r="1.7" fill="#fff"/>
+        <ellipse cx="24" cy="31.5" rx="3.2" ry="2.3" fill="#101613"/>
+        <path d="M20.5 36.5c1.2 1.4 5.8 1.4 7 0" fill="none" stroke="#101613" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Appanda <em>Dev</em></span>
+    </a>
+    <nav aria-label="Main menu">
+      <a href="/#products">Products</a>
+      <a href="/#services">Services</a>
+      <a href="/#process">Process</a>
+      <a href="/#about">About</a>
+      <a class="cta" href="/#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="legal-card">
+      <span class="kicker">Legal</span>
+      <h1>Terms of Service</h1>
+      <p class="updated">Effective date: December 25, 2026</p>
+
+      <p>Welcome to Appanda Dev, operated by Appanda. By accessing or using our website, you agree to these Terms of Service. If you do not agree, please do not use this website.</p>
+
+      <h2>1. Use of Website</h2>
+      <p>This website provides information about Appanda Dev&rsquo;s product studio, upcoming apps, and design/development services. You agree to use it only for lawful purposes and not to submit automated spam, malicious code, or abusive content through our forms.</p>
+
+      <h2>2. Project Inquiries &amp; Briefs</h2>
+      <p>Submitting a project brief through our website starts a conversation with our team and does not create a binding contract, agency relationship, or obligation to begin work. Any client engagement will be governed by a separate written agreement detailing scope, timeline, ownership, and fees.</p>
+      <p>We treat project briefs submitted to us with respect and confidentiality, and we encourage you not to include sensitive trade secrets or confidential credentials in an initial web inquiry.</p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>All branding, logos, illustrations, text, and design elements on this website are the property of Appanda Dev / Appanda unless otherwise noted and may not be copied or redistributed without our written permission.</p>
+
+      <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+      <p>This website is provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest extent permitted by law, Appanda Dev and Appanda are not liable for any indirect, incidental, or consequential damages arising from your use of this website.</p>
+
+      <h2>5. Privacy</h2>
+      <p>Your use of this website is also governed by our <a href="/privacy">Privacy Policy</a>, which describes how we handle information submitted through our contact form.</p>
+
+      <h2>6. Updates</h2>
+      <p>We may update these Terms of Service from time to time. Continued use of the website after changes are posted constitutes acceptance of the revised terms.</p>
+
+      <a class="back-link" href="/">&larr; Back to Appanda Dev home</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/" aria-label="Appanda Dev home">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" fill="#101613"/><circle cx="37" cy="11" r="8" fill="#101613"/>
+          <circle cx="24" cy="26" r="19" fill="#fff" stroke="#101613" stroke-width="2.5"/>
+          <ellipse cx="16.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(-18 16.5 24)"/>
+          <ellipse cx="31.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(18 31.5 24)"/>
+          <circle cx="17" cy="23.4" r="1.7" fill="#fff"/><circle cx="31" cy="23.4" r="1.7" fill="#fff"/>
+          <ellipse cx="24" cy="31.5" rx="3.2" ry="2.3" fill="#101613"/>
+          <path d="M20.5 36.5c1.2 1.4 5.8 1.4 7 0" fill="none" stroke="#101613" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>Appanda <em>Dev</em></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer menu">
+        <a href="/#products">Products</a>
+        <a href="/#services">Services</a>
+        <a href="/#contact">Start a project</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms" aria-current="page">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>&copy; 2026 Appanda Dev &middot; An Appanda organization. All rights reserved.</span>
+      <span>First products launching soon.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

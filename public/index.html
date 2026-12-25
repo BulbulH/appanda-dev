@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Appanda Dev (by Appanda) is a product studio building mobile games, learning products and everyday tools — plus design and development services for new digital products. First releases coming soon." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://app-panda-dev.web.app/" />
+<meta property="og:title" content="Appanda Dev — Apps with character. Products with purpose." />
+<meta property="og:description" content="An Appanda product studio building mobile games, learning products and everyday tools — plus design and development services for new digital products." />
+<meta property="og:image" content="https://app-panda-dev.web.app/assets/hero-mascot.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Appanda Dev — Apps with character. Products with purpose." />
+<meta name="twitter:description" content="An Appanda product studio building mobile games, learning products and everyday tools." />
+<meta name="twitter:image" content="https://app-panda-dev.web.app/assets/hero-mascot.webp" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Appanda Dev — Apps with character. Products with purpose.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f7f4; --surface:#ffffff; --surface-2:#eaf2ec;
+    --ink:#101613; --muted:#4e5f54; --line:#dce7de;
+    --green:#0c7a3e; --green-bright:#17a34a; --lime:#a8e10c; --lime-soft:#eef9d8;
+    --deep:#0b2e1c; --deep-2:#0e3d25; --on-deep:#eafff1; --on-deep-muted:#b9dcc4;
+    --error:#c62828; --error-bg:#fdecec;
+    --shadow:0 24px 50px rgba(11,46,28,.13);
+    --header:rgba(243,247,244,.88);
+    --radius:24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b110d; --surface:#141d17; --surface-2:#1a261e;
+      --ink:#eef5f0; --muted:#a9bcb0; --line:#26362b;
+      --green:#3ecf74; --green-bright:#3ecf74; --lime:#b8ec3a; --lime-soft:#22331a;
+      --error:#ff7b7b; --error-bg:#331818;
+      --shadow:0 24px 50px rgba(0,0,0,.45);
+      --header:rgba(11,17,13,.88);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.65;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.brand,.btn,.tab-btn,.step-num{font-family:"Bricolage Grotesque","Public Sans",sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+  .visually-hidden:where(:not(:focus-within,:active)){
+    position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;
+    width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
+    border:0!important;white-space:nowrap!important;
+  }
+
+  header{position:sticky;top:0;z-index:60;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:-.02em}
+  .brand .mark{width:42px;height:42px;flex:0 0 auto}
+  .brand em{font-style:normal;color:var(--green)}
+  .nav nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .nav nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 15px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav nav a:hover{background:var(--surface-2)}
+  .nav .cta{background:var(--ink);color:var(--bg);padding:10px 22px;margin-left:8px}
+  .nav .cta:hover{background:var(--green);color:#fff}
+  @media(max-width:760px){ .nav nav a:not(.cta){display:none} .brand{font-size:21px} }
+
+  .hero{position:relative;padding:64px 0 0;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(640px 420px at 92% -6%,var(--lime-soft) 0%,transparent 62%),
+               radial-gradient(560px 420px at -8% 96%,var(--surface-2) 0%,transparent 62%)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 16px 7px 12px;font-weight:600;font-size:14.5px;box-shadow:0 6px 18px rgba(11,46,28,.07)}
+  .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green-bright);animation:pulse 1.9s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.65}}
+  h1{font-size:clamp(44px,6.6vw,76px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:22px 0 18px}
+  h1 .hl{color:var(--green);position:relative;white-space:nowrap}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:var(--lime);opacity:.55;border-radius:99px;z-index:-1}
+  .lead{font-size:clamp(17.5px,2.3vw,20.5px);color:var(--muted);margin:0 0 30px;max-width:33em}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17.5px;
+    padding:15px 28px;border-radius:999px;min-height:54px;border:2px solid transparent;cursor:pointer;
+    transition:transform .16s ease,background .16s ease,color .16s ease,opacity .16s ease}
+  .btn svg{flex:0 0 auto}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--deep-2);transform:translateY(-2px)}
+  .btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover:not(:disabled){border-color:var(--green);transform:translateY(-2px)}
+  .hero-note{margin:22px 0 0;color:var(--muted);font-size:15.5px;font-weight:500;display:flex;align-items:center;gap:9px}
+  .hero-note svg{color:var(--green);flex:0 0 auto}
+  .hero-art{position:relative}
+  .hero-art .frame{border-radius:34px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .hero-art img{width:100%;height:100%;aspect-ratio:4/3.35;object-fit:cover;object-position:76% 50%}
+  .float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:13px 18px;box-shadow:0 16px 34px rgba(11,46,28,.16);display:flex;align-items:center;gap:12px}
+  .float-card b{font-family:"Bricolage Grotesque",sans-serif;font-size:16.5px;line-height:1.25;display:block}
+  .float-card span{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.3;display:block}
+  .float-card .fc-ico{width:40px;height:40px;border-radius:12px;background:var(--lime-soft);color:var(--green);
+    display:grid;place-items:center;flex:0 0 auto}
+  .fc-a{left:-14px;bottom:34px;animation:floaty 5.5s ease-in-out infinite}
+  .fc-b{right:-8px;top:26px;animation:floaty 6.5s ease-in-out infinite reverse}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @media(max-width:900px){
+    .hero{padding-top:44px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .fc-a{left:8px;bottom:14px}.fc-b{right:8px;top:14px}
+  }
+  @media(max-width:480px){ .float-card{padding:10px 14px} .float-card span{display:none} }
+  @media(prefers-reduced-motion:reduce){
+    .float-card,.pill .dot{animation:none} html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+
+  .strip{position:relative;margin-top:58px;border-block:1px solid var(--line);background:var(--surface)}
+  .strip-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding:20px 0}
+  .strip span{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:11px}
+  .strip span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);border:2px solid var(--green)}
+  @media(max-width:760px){ .strip-in{justify-content:flex-start} }
+
+  section{padding:88px 0 6px}
+  .sec-head{max-width:46em;margin-bottom:46px}
+  .kicker{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+  h2{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 14px}
+  .sec-head p{color:var(--muted);font-size:18.5px;margin:0}
+
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;position:relative;overflow:hidden}
+  .prod.big{grid-column:span 4;background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+  .prod.half{grid-column:span 2}
+  .prod.mid{grid-column:span 3}
+  .prod.wide{grid-column:span 6;display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;background:var(--lime-soft);border-color:transparent}
+  .prod .ico{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;
+    background:var(--surface-2);color:var(--green)}
+  .prod.big .ico{background:rgba(255,255,255,.12);color:var(--lime)}
+  .prod h3{font-size:27px;margin:0 0 9px;line-height:1.2}
+  .prod p{margin:0;color:var(--muted);font-size:16.5px;max-width:36em}
+  .prod.big p{color:var(--on-deep-muted)}
+  .status{position:absolute;top:26px;right:26px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;background:var(--lime-soft);color:var(--green)}
+  .prod.big .status{background:rgba(168,225,12,.18);color:var(--lime)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .tags li{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .prod.big .tags li{border-color:rgba(255,255,255,.28);color:var(--on-deep)}
+  .prod.wide h3{margin:0;font-size:25px}
+  .prod.wide p{flex:1 1 340px}
+  .soon-badge{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;background:var(--ink);color:var(--bg);
+    padding:11px 22px;border-radius:999px;white-space:nowrap}
+  @media(max-width:900px){
+    .prod.big,.prod.half,.prod.mid{grid-column:span 6}
+    .prod{padding:26px 24px}
+    .status{position:static;display:inline-block;margin-bottom:16px}
+  }
+
+  .svc{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+  .tab-list{display:flex;flex-direction:column;gap:10px}
+  .tab-btn{display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;padding:17px 20px;font-size:18px;font-weight:700;cursor:pointer;
+    min-height:62px;transition:background .15s ease,border-color .15s ease}
+  .tab-btn svg{color:var(--green);flex:0 0 auto}
+  .tab-btn small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:13.5px;color:var(--muted)}
+  .tab-btn:hover{border-color:var(--green)}
+  .tab-btn[aria-selected="true"]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+  .tab-btn[aria-selected="true"] svg{color:var(--lime)}
+  .tab-btn[aria-selected="true"] small{color:var(--on-deep-muted)}
+  .tab-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:38px;box-shadow:0 14px 34px rgba(11,46,28,.07)}
+  .tab-panel h3{font-size:31px;margin:0 0 12px;line-height:1.2}
+  .tab-panel>p{color:var(--muted);font-size:17.5px;margin:0 0 26px;max-width:38em}
+  .deliver{display:grid;grid-template-columns:1fr 1fr;gap:13px 26px;list-style:none;margin:0 0 28px;padding:0}
+  .deliver li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:16px}
+  .deliver li svg{color:var(--green);flex:0 0 auto;margin-top:3px}
+  .best-for{background:var(--surface-2);border-radius:16px;padding:17px 21px;font-size:16px}
+  .best-for b{font-family:"Bricolage Grotesque",sans-serif}
+  @media(max-width:900px){
+    .svc{grid-template-columns:1fr}
+    .tab-list{flex-direction:row;flex-wrap:wrap}
+    .tab-btn{flex:1 1 46%;font-size:16px;padding:14px 16px}
+    .tab-btn small{display:none}
+    .tab-panel{padding:28px 24px}
+    .deliver{grid-template-columns:1fr}
+  }
+
+  .steps{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:110px 1fr 1.15fr;gap:26px;align-items:baseline;
+    padding:30px 6px;border-bottom:1px solid var(--line)}
+  .step-num{font-size:44px;font-weight:800;color:transparent;-webkit-text-stroke:2px var(--green);line-height:1}
+  .step h3{font-size:25px;margin:0}
+  .step p{margin:0;color:var(--muted);font-size:16.5px}
+  @media(max-width:760px){
+    .step{grid-template-columns:64px 1fr;gap:8px 18px;padding:24px 2px}
+    .step-num{font-size:34px}
+    .step p{grid-column:2}
+  }
+
+  .about{background:var(--deep);color:var(--on-deep);border-radius:38px;padding:58px 52px;position:relative;overflow:hidden}
+  .about::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(168,225,12,.28) 0%,transparent 68%);right:-150px;top:-190px;pointer-events:none}
+  .about .kicker{color:var(--lime)}
+  .about h2{color:#fff;max-width:16em}
+  .about>p{color:var(--on-deep-muted);font-size:18.5px;max-width:42em;margin:0 0 42px;position:relative;z-index:1}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1}
+  .principle{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:24px}
+  .principle svg{color:var(--lime);margin-bottom:14px}
+  .principle h3{font-size:19.5px;margin:0 0 7px;color:#fff}
+  .principle p{margin:0;color:var(--on-deep-muted);font-size:15px;line-height:1.55}
+  @media(max-width:980px){ .principles{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:640px){ .about{padding:40px 26px} .principles{grid-template-columns:1fr} }
+
+  .contact{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:start}
+  .contact-copy p{color:var(--muted);font-size:18px;margin:0 0 24px;max-width:30em}
+  .contact-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .contact-points li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .contact-points svg{color:var(--green);flex:0 0 auto;margin-top:3px}
+  .brief{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .brief h3{font-size:24px;margin:0 0 6px}
+  .brief>p{color:var(--muted);font-size:15.5px;margin:0 0 22px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){ .field-row{grid-template-columns:1fr;gap:0} }
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  .field label .opt{font-weight:500;color:var(--muted);font-size:13.5px}
+  .field .hint{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;min-height:48px;
+    transition:border-color .15s ease,background-color .15s ease}
+  .field textarea{min-height:104px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);outline:none}
+  .field :is(input,select,textarea):user-invalid{border-color:var(--error);background-color:var(--error-bg)}
+  .field :is(input,textarea):user-valid{border-color:var(--green)}
+  .error-msg{display:none;color:var(--error);font-size:13.5px;font-weight:600;margin-top:6px}
+  .field :is(input,select,textarea):user-invalid + .error-msg{display:block}
+  .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .form-actions .btn-primary{flex:1 1 220px;justify-content:center}
+  .form-actions .btn-ghost{flex:0 1 auto;justify-content:center;padding:14px 20px;font-size:15.5px}
+  .legal-note{margin:14px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+  .legal-note a{color:var(--green);font-weight:600}
+  .form-feedback{margin:14px 0 0;font-weight:600;font-size:15px;min-height:1.4em;text-align:center}
+  .form-feedback.ok{color:var(--green)}
+  .form-feedback.err{color:var(--error)}
+  .success-box{
+    display:none;background:var(--lime-soft);border:1px solid var(--green);border-radius:18px;
+    padding:24px;text-align:center;margin-top:8px
+  }
+  .success-box.visible{display:block}
+  .success-box h4{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;margin:0 0 8px;color:var(--ink)}
+  .success-box p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+  .success-box .ref-id{
+    display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);color:var(--green);margin-bottom:16px
+  }
+  @media(max-width:900px){ .contact{grid-template-columns:1fr} .brief{padding:26px 22px} }
+
+  footer{margin-top:92px;border-top:1px solid var(--line);background:var(--surface);padding:46px 0 36px}
+  .foot{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+  .foot p{color:var(--muted);margin:10px 0 0;max-width:26em;font-size:15.5px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .foot-links a{text-decoration:none;font-weight:600;padding:9px 2px;min-height:42px;display:inline-flex;align-items:center}
+  .foot-links a:hover{color:var(--green)}
+  .copy{margin-top:32px;padding-top:20px;border-top:1px dashed var(--line);color:var(--muted);font-size:15px;
+    display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+
+  .reveal{transition:opacity .65s ease,transform .65s ease}
+  .reveal.pending{opacity:0;transform:translateY(20px)}
+  @media(prefers-reduced-motion:reduce){ .reveal{transition:none} .reveal.pending{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Appanda Dev home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" fill="#101613"/><circle cx="37" cy="11" r="8" fill="#101613"/>
+        <circle cx="24" cy="26" r="19" fill="#fff" stroke="#101613" stroke-width="2.5"/>
+        <ellipse cx="16.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(-18 16.5 24)"/>
+        <ellipse cx="31.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(18 31.5 24)"/>
+        <circle cx="17" cy="23.4" r="1.7" fill="#fff"/><circle cx="31" cy="23.4" r="1.7" fill="#fff"/>
+        <ellipse cx="24" cy="31.5" rx="3.2" ry="2.3" fill="#101613"/>
+        <path d="M20.5 36.5c1.2 1.4 5.8 1.4 7 0" fill="none" stroke="#101613" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Appanda <em>Dev</em></span>
+    </a>
+    <nav aria-label="Main menu">
+      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><span class="dot"></span> An Appanda product studio — first releases coming soon</span>
+          <h1>Apps with character.<br />Products with <span class="hl">purpose.</span></h1>
+          <p class="lead">Appanda Dev designs and builds mobile games, learning products and everyday tools that people genuinely enjoy opening — and helps other teams turn their ideas into polished digital products, too.</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="#products">Explore our products
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#services">See our services</a>
+          </div>
+          <p class="hero-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.5 12C19 16.4 12 21 12 21Z"/></svg>
+            Built with care, from first sketch to launch day — and beyond.
+          </p>
+        </div>
+        <div class="hero-art">
+          <div class="frame">
+            <img src="/assets/hero-mascot.webp" fetchpriority="high" alt="The Appanda Dev mascot in a green hoodie waving beside a smartphone filled with colorful app tiles" width="2288" height="1088" />
+          </div>
+          <div class="float-card fc-a">
+            <span class="fc-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-7 7-5-5 7-7Z"/><circle cx="15" cy="9" r="2"/></svg></span>
+            <span><b>New products</b><span>Now in development</span></span>
+          </div>
+          <div class="float-card fc-b">
+            <span class="fc-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <span><b>Design · Build · Launch</b><span>All under one roof</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="wrap strip-in" aria-label="What Appanda Dev focuses on">
+        <span>Mobile Games</span>
+        <span>Learning Products</span>
+        <span>Everyday Tools</span>
+        <span>Product Design</span>
+        <span>App Development</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Our Products</span>
+        <h2>What we&rsquo;re building</h2>
+        <p>Appanda Dev is starting fresh with a new generation of products. Each one is designed around a simple promise: useful, delightful, and made to be opened again tomorrow.</p>
+      </div>
+
+      <div class="bento">
+        <article class="prod big reveal">
+          <span class="status">In development</span>
+          <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M7.3 5h9.4a5 5 0 0 1 4.9 6.2l-.7 3A3 3 0 0 1 15.6 16l-1.3-1.6a2 2 0 0 0-1.5-.7h-1.6a2 2 0 0 0-1.5.7L8.4 16a3 3 0 0 1-5.3-1.8l-.7-3A5 5 0 0 1 7.3 5Z"/></svg></div>
+          <h3>Mobile Games</h3>
+          <p>Playful, replayable games with bright art, satisfying game feel and moments worth sharing. Short sessions that fit real life — whether you have two minutes on a bus or a whole evening with friends.</p>
+          <ul class="tags"><li>Casual &amp; family</li><li>Single &amp; multiplayer</li><li>Offline-friendly</li></ul>
+        </article>
+
+        <article class="prod half reveal">
+          <span class="status">In development</span>
+          <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+          <h3>Learning Products</h3>
+          <p>Study and skill-building apps that turn big goals into small daily wins — clear progress, gentle motivation, zero overwhelm.</p>
+          <ul class="tags"><li>Daily habits</li><li>Smart practice</li></ul>
+        </article>
+
+        <article class="prod mid reveal">
+          <span class="status">In development</span>
+          <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></div>
+          <h3>Everyday Tools</h3>
+          <p>Fast, focused utilities that solve one problem beautifully — no clutter, no learning curve, just open and done.</p>
+          <ul class="tags"><li>Lightweight</li><li>Privacy-friendly</li></ul>
+        </article>
+
+        <article class="prod mid reveal">
+          <span class="status">Planned</span>
+          <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Digital Experiences</h3>
+          <p>Interactive content and companion experiences that extend our products beyond the phone screen.</p>
+          <ul class="tags"><li>Web</li><li>Community</li></ul>
+        </article>
+
+        <article class="prod wide reveal">
+          <h3>First releases are on the way</h3>
+          <p>This is where every new Appanda Dev app will be introduced as it launches — with screenshots, features and download links. Check back soon to meet the first one.</p>
+          <span class="soon-badge">Coming soon</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Our Services</span>
+        <h2>We can build yours, too</h2>
+        <p>Beyond our own products, Appanda Dev partners with founders and teams to design, develop and launch digital products. Pick a service to see what&rsquo;s included.</p>
+      </div>
+
+      <div class="svc reveal">
+        <div class="tab-list" role="tablist" aria-label="Services">
+          <button class="tab-btn" role="tab" id="tab-apps" aria-selected="true" aria-controls="panel" data-service="apps">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <span>Mobile App Development<small>Android &amp; cross-platform</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-games" aria-selected="false" aria-controls="panel" data-service="games">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M7.3 5h9.4a5 5 0 0 1 4.9 6.2l-.7 3A3 3 0 0 1 15.6 16l-1.3-1.6a2 2 0 0 0-1.5-.7h-1.6a2 2 0 0 0-1.5.7L8.4 16a3 3 0 0 1-5.3-1.8l-.7-3A5 5 0 0 1 7.3 5Z"/></svg>
+            <span>Game Development<small>From prototype to launch</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-design" aria-selected="false" aria-controls="panel" data-service="design">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/><path d="M12 21a2.4 2.4 0 0 1 0-4.8h2.2a3.3 3.3 0 0 0 3.3-3.3"/></svg>
+            <span>Product Design (UI/UX)<small>Interfaces people love</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-brand" aria-selected="false" aria-controls="panel" data-service="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L19 9l-4 3.4 1.2 5.1L12 14.8l-4.2 2.7L9 12.4 5 9l5.1-1.4L12 3Z"/></svg>
+            <span>Brand &amp; App Identity<small>Icons, art &amp; store presence</small></span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-growth" aria-selected="false" aria-controls="panel" data-service="growth">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+            <span>Launch, Growth &amp; Support<small>After release, we stay</small></span>
+          </button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel" aria-labelledby="tab-apps" tabindex="0">
+          <h3 id="panel-title"></h3>
+          <p id="panel-desc"></p>
+          <ul class="deliver" id="panel-list"></ul>
+          <div class="best-for"><b>Best for:</b> <span id="panel-best"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">How We Work</span>
+        <h2>From idea to in-hand</h2>
+        <p>A clear, honest process — you always know what&rsquo;s happening, what&rsquo;s next, and why.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><span class="step-num">01</span><h3>Discover</h3><p>We start with your goal and your users: what problem are we solving, for whom, and how will we know it worked?</p></div>
+        <div class="step"><span class="step-num">02</span><h3>Design</h3><p>Wireframes grow into a polished, clickable design — look, feel and flow agreed before a line of code is written.</p></div>
+        <div class="step"><span class="step-num">03</span><h3>Build</h3><p>Development in short, visible cycles. You test real builds on a real phone and give feedback as it takes shape.</p></div>
+        <div class="step"><span class="step-num">04</span><h3>Launch</h3><p>Store listing, screenshots, release checks — we handle the details so launch day is calm, not chaotic.</p></div>
+        <div class="step"><span class="step-num">05</span><h3>Grow</h3><p>We watch how people actually use it, fix what matters, and keep improving with updates that earn their place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about reveal">
+        <span class="kicker">About Appanda Dev</span>
+        <h2>A small studio with a big standard</h2>
+        <p>Appanda Dev is an independent product studio under the Appanda organization. We believe great software feels alive — friendly on the surface, carefully engineered underneath. Whether it&rsquo;s our own product or a partner&rsquo;s, we hold every release to the same bar: would we proudly hand this to our own family?</p>
+        <div class="principles">
+          <div class="principle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.5 12C19 16.4 12 21 12 21Z"/></svg>
+            <h3>People first</h3><p>Every decision starts with the person holding the phone — their time, attention and trust.</p>
+          </div>
+          <div class="principle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L19 9l-4 3.4 1.2 5.1L12 14.8l-4.2 2.7L9 12.4 5 9l5.1-1.4L12 3Z"/></svg>
+            <h3>Craft over clutter</h3><p>Fewer, better features. If it doesn&rsquo;t make the product clearer or more delightful, it doesn&rsquo;t ship.</p>
+          </div>
+          <div class="principle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Built to last</h3><p>Clean architecture, tested builds and honest performance — products that stay fast and reliable.</p>
+          </div>
+          <div class="principle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+            <h3>Honest &amp; open</h3><p>Clear timelines, straight answers, no surprises. You&rsquo;ll always know where things stand.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="contact-copy reveal">
+        <span class="kicker">Start a Project</span>
+        <h2>Have an idea?<br />Let&rsquo;s shape it.</h2>
+        <p>Tell us what you want to build. Submit your project brief directly to our team and we&rsquo;ll get back to you with next steps.</p>
+        <ul class="contact-points">
+          <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Free first conversation about your idea</li>
+          <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Clear scope, timeline and estimate before we start</li>
+          <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Design, development and launch — one team</li>
+        </ul>
+      </div>
+
+      <div class="brief reveal">
+        <h3>Submit your project brief</h3>
+        <p>Share a few details about your idea and we&rsquo;ll reach out by email.</p>
+
+        <form id="brief-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="brief-name">Your name</label>
+              <input id="brief-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Alex Rahman" data-error="name-error" />
+              <div id="name-error" class="error-msg">Please enter your name (at least 2 characters).</div>
+            </div>
+            <div class="field">
+              <label for="brief-email">Email address</label>
+              <input id="brief-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" data-error="email-error" />
+              <div id="email-error" class="error-msg">Please enter a valid email address like you@example.com.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="brief-company">Company or team <span class="opt">(optional)</span></label>
+            <input id="brief-company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Your startup or organization" />
+          </div>
+
+          <div class="field">
+            <label for="brief-type">What do you want to build?</label>
+            <select id="brief-type" name="projectType">
+              <option>A mobile app</option>
+              <option>A mobile game</option>
+              <option>A learning product</option>
+              <option>An everyday tool / utility</option>
+              <option>Product design (UI/UX) only</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="brief-idea">Your idea, in a sentence or two</label>
+            <span id="idea-hint" class="hint">At least 10 characters — tell us the core problem or goal.</span>
+            <textarea id="brief-idea" name="idea" required minlength="10" maxlength="2000" aria-describedby="idea-hint" data-error="idea-error" placeholder="e.g. An app that helps small shops track daily sales and stock, simple enough for anyone to use."></textarea>
+            <div id="idea-error" class="error-msg">Please describe your idea in at least 10 characters.</div>
+          </div>
+
+          <div class="field">
+            <label for="brief-when">When would you like to launch?</label>
+            <select id="brief-when" name="timeline">
+              <option>As soon as possible</option>
+              <option>Within 1–3 months</option>
+              <option>Within 3–6 months</option>
+              <option>Just exploring for now</option>
+            </select>
+          </div>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="brief-website">Website</label>
+            <input id="brief-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="submit-btn" type="submit">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+              <span id="submit-label">Send project brief</span>
+            </button>
+            <button class="btn btn-ghost" id="copy-btn" type="button" title="Copy brief text to clipboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <p class="legal-note">By submitting, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</p>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="success-box" id="success-box" role="status" aria-live="polite">
+          <h4>Brief received — thank you!</h4>
+          <p>We&rsquo;ve saved your project brief and our team at Appanda Dev will review it and follow up by email.</p>
+          <div class="ref-id" id="ref-id"></div>
+          <div>
+            <button class="btn btn-ghost" id="new-brief-btn" type="button">Send another brief</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Appanda Dev home">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" fill="#101613"/><circle cx="37" cy="11" r="8" fill="#101613"/>
+            <circle cx="24" cy="26" r="19" fill="#fff" stroke="#101613" stroke-width="2.5"/>
+            <ellipse cx="16.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(-18 16.5 24)"/>
+            <ellipse cx="31.5" cy="24" rx="4.6" ry="6" fill="#101613" transform="rotate(18 31.5 24)"/>
+            <circle cx="17" cy="23.4" r="1.7" fill="#fff"/><circle cx="31" cy="23.4" r="1.7" fill="#fff"/>
+            <ellipse cx="24" cy="31.5" rx="3.2" ry="2.3" fill="#101613"/>
+            <path d="M20.5 36.5c1.2 1.4 5.8 1.4 7 0" fill="none" stroke="#101613" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>Appanda <em>Dev</em></span>
+        </a>
+        <p>A product studio under Appanda building mobile games, learning products and everyday tools — with character.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer menu">
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Start a project</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>&copy; 2026 Appanda Dev &middot; An Appanda organization. All rights reserved.</span>
+      <span>First products launching soon.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+  import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    projectId: 'app-panda-dev',
+    appId: '1:953941409276:web:0a717f6020bc8f6f48c679',
+    storageBucket: 'app-panda-dev.firebasestorage.app',
+    apiKey: 'AIzaSyAh3-gd09FN9oY5VWIH66aIilhz-8TUWN0',
+    authDomain: 'app-panda-dev.firebaseapp.com',
+    messagingSenderId: '953941409276'
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // --- Services Tabs ---
+  const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+  const SERVICES = {
+    apps: {
+      title: 'Mobile App Development',
+      desc: 'End-to-end development of fast, reliable mobile apps — from the first prototype to a store-ready release. We build with modern cross-platform technology so one codebase serves your users beautifully, and we test on real devices, not just simulators.',
+      items: ['Android & cross-platform builds', 'Accounts, payments & notifications', 'Offline support & data sync', 'Store submission & release management'],
+      best: 'founders and teams who need a dependable app without hiring a full in-house team.'
+    },
+    games: {
+      title: 'Game Development',
+      desc: 'Casual and family games with the details players feel: snappy controls, juicy feedback, sound that rewards, and levels that keep people coming back. We prototype the fun first, then build the full experience around it.',
+      items: ['Game design & rapid prototyping', 'Levels, rewards & progression systems', 'Multiplayer & social features', 'Sound, animation & game feel polish'],
+      best: 'anyone with a game idea who wants it to feel as good as it looks.'
+    },
+    design: {
+      title: 'Product Design (UI/UX)',
+      desc: 'Interfaces that feel obvious from the first tap. We map the user journey, design every screen and state, and hand over a tidy design system your developers will actually enjoy using.',
+      items: ['User flows & wireframes', 'High-fidelity UI design', 'Interactive, clickable prototypes', 'Design systems & developer handoff'],
+      best: 'teams who have the engineering covered but want a product people love to use.'
+    },
+    brand: {
+      title: 'Brand & App Identity',
+      desc: 'A memorable face for your product: logo, app icon, color and type, plus the store screenshots and graphics that turn browsers into downloaders. Consistent everywhere your product appears.',
+      items: ['Logo & app icon design', 'Color, typography & visual language', 'Store screenshots & feature graphics', 'Social & launch creative'],
+      best: 'new products that need to look established from day one.'
+    },
+    growth: {
+      title: 'Launch, Growth & Support',
+      desc: 'Release day is the starting line. We monitor crashes and reviews, ship fixes quickly, and plan updates around real user behavior — so your product keeps getting better, not older.',
+      items: ['Crash & performance monitoring', 'Review replies & user support', 'Feature updates & improvements', 'Store listing optimization (ASO)'],
+      best: 'live products that need a steady, caring team behind them.'
+    }
+  };
+
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  const panel = document.getElementById('panel');
+  const titleEl = document.getElementById('panel-title');
+  const descEl = document.getElementById('panel-desc');
+  const listEl = document.getElementById('panel-list');
+  const bestEl = document.getElementById('panel-best');
+
+  function selectTab(tab) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+    const s = SERVICES[tab.getAttribute('data-service')];
+    panel.setAttribute('aria-labelledby', tab.id);
+    titleEl.textContent = s.title;
+    descEl.textContent = s.desc;
+    listEl.innerHTML = s.items.map(() => `<li>${CHECK}<span></span></li>`).join('');
+    listEl.querySelectorAll('li span').forEach((el, i) => { el.textContent = s.items[i]; });
+    bestEl.textContent = s.best;
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); next.focus(); selectTab(next); }
+    });
+  });
+  selectTab(tabs[0]);
+
+  // --- Accessible Form Validation Sync ---
+  const form = document.getElementById('brief-form');
+  const feedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = document.getElementById('submit-label');
+  const copyBtn = document.getElementById('copy-btn');
+  const successBox = document.getElementById('success-box');
+  const refIdEl = document.getElementById('ref-id');
+  const newBriefBtn = document.getElementById('new-brief-btn');
+
+  const linkError = (el, shown) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  };
+
+  const syncAria = (el) => {
+    if (!el.matches?.('input, select, textarea')) return;
+    const invalid = el.matches(':user-invalid');
+    el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    linkError(el, invalid);
+  };
+
+  form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+  form.addEventListener('blur', (e) => syncAria(e.target), true);
+  form.addEventListener('input', (e) => syncAria(e.target));
+  form.addEventListener('invalid', (e) => syncAria(e.target), true);
+
+  function buildBriefText() {
+    const name = document.getElementById('brief-name').value.trim();
+    const email = document.getElementById('brief-email').value.trim();
+    const company = document.getElementById('brief-company').value.trim();
+    const type = document.getElementById('brief-type').value;
+    const idea = document.getElementById('brief-idea').value.trim();
+    const when = document.getElementById('brief-when').value;
+    return [
+      'Hello Appanda Dev,',
+      '',
+      name ? `Name: ${name}` : null,
+      email ? `Email: ${email}` : null,
+      company ? `Company: ${company}` : null,
+      `Project type: ${type}`,
+      `Idea: ${idea || '(not filled in yet)'}`,
+      `Ideal launch: ${when}`,
+      '',
+      'Looking forward to your thoughts.'
+    ].filter((line) => line !== null).join('\n');
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    const idea = document.getElementById('brief-idea').value.trim();
+    if (!idea) {
+      feedback.className = 'form-feedback err';
+      feedback.textContent = 'Add a sentence about your idea first to copy your brief.';
+      document.getElementById('brief-idea').focus();
+      return;
+    }
+    const brief = buildBriefText();
+    try {
+      await navigator.clipboard.writeText(brief);
+      feedback.className = 'form-feedback ok';
+      feedback.textContent = 'Brief copied to clipboard.';
+    } catch {
+      feedback.className = 'form-feedback err';
+      feedback.textContent = 'Could not copy automatically — please submit the form instead.';
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    feedback.textContent = '';
+    feedback.className = 'form-feedback';
+
+    // Honeypot check
+    if (document.getElementById('brief-website').value.trim() !== '') {
+      form.style.display = 'none';
+      refIdEl.textContent = 'Ref: AP-RECEIVED';
+      successBox.classList.add('visible');
+      return;
+    }
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      const firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const name = document.getElementById('brief-name').value.trim();
+    const email = document.getElementById('brief-email').value.trim();
+    const company = document.getElementById('brief-company').value.trim();
+    const projectType = document.getElementById('brief-type').value;
+    const idea = document.getElementById('brief-idea').value.trim();
+    const timeline = document.getElementById('brief-when').value;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (name.length < 2 || !emailRegex.test(email) || idea.length < 10) {
+      feedback.className = 'form-feedback err';
+      feedback.textContent = 'Please check your name, email address, and project idea.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending brief…';
+
+    try {
+      const docRef = await addDoc(collection(db, 'project_inquiries'), {
+        name,
+        email,
+        company,
+        projectType,
+        idea,
+        timeline,
+        status: 'new',
+        source: 'website',
+        createdAt: serverTimestamp()
+      });
+
+      form.reset();
+      form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+      form.style.display = 'none';
+      refIdEl.textContent = `Reference: AP-${docRef.id.slice(0, 8).toUpperCase()}`;
+      successBox.classList.add('visible');
+    } catch (err) {
+      console.error('Submission error:', err);
+      feedback.className = 'form-feedback err';
+      feedback.textContent = 'Could not submit right now. Please try again in a moment, or copy your brief.';
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Send project brief';
+    }
+  });
+
+  newBriefBtn.addEventListener('click', () => {
+    successBox.classList.remove('visible');
+    form.style.display = '';
+    feedback.textContent = '';
+    document.getElementById('brief-name').focus();
+  });
+
+  // --- Scroll Reveal ---
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.remove('pending'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+        el.classList.add('pending'); io.observe(el);
+      }
+    });
+  }
+</script>
+</body>
+</html>
